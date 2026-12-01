@@ -1,0 +1,22 @@
+# 촬영 원본·편집 결과·개인 설정은 올리지 않는다
+*.mp4
+*.mov
+*.MOV
+*.m4a
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.srt
+jobs/
+작업/
+자동편집/jobs/
+자동편집/config.json
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+._*
+Thumbs.db
