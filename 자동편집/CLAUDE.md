@@ -6,7 +6,7 @@
 
 ## 0. 처음 한 번: 설치와 첫 실행 확인
 
-1. `README.md` 1~2절대로 설치한다(Python 3.11, FFmpeg, `.venv`, `requirements.txt`, `PYTHONUTF8=1`, `config.json`).
+1. 설치는 레포 맨 위 `SETUP.md`(→ `setup\setup.ps1`)가 한다. 손으로 고칠 때는 `README.md` 1~2절을 본다(Python 3.11, FFmpeg, `.venv`, `requirements.txt`, `PYTHONUTF8=1`, `config.json`). 효과음은 `C:\reel\sfx`, 글꼴은 `C:\reel\fonts`다.
    - `config.json`의 세 경로(효과음_상황별, 글꼴, 캡컷 프로젝트 폴더)가 실제로 있는지 확인한다. 캡컷 폴더는 캡컷 설정의 「초안 위치」다.
    - 글꼴 폴더에 다음 파일이 있어야 한다: `Pretendard-Bold.otf`, `Pretendard-ExtraBold.otf`, `Paperlogy-8ExtraBold.ttf`,
      `BookkGothic_Bold.ttf`, `BookkMyungjo_Bold.ttf`, `BookkMyungjo_Light.ttf`, `ChosunGu.TTF`.

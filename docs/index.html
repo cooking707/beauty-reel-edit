@@ -3,540 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>소정님 릴스 편집 가이드</title>
-<meta name="description" content="캡컷 직접 편집과 클로드 코드 자동 편집, 두 가지 방법">
+<title>소정님 릴스 편집 시작하기</title>
+<meta name="description" content="클로드 코드에 한 줄 붙여 넣고, 「릴스 편집해줘」라고 말하면 끝">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{
-  --bg:#FBF7F0; --paper:#FFFFFF; --ink:#2B2118; --sub:#6E5E50; --line:#E8DCCB;
-  --cream:#F4E6C8; --brown:#5A3E2B; --yellow:#FFE14D; --red:#FF5A5A; --pain:#FF0000;
-  --speech:#C9A27E; --gap:#E3D6C4; --ok:#3E7C4F;
-  --radius:18px;
-}
+:root{--bg:#FBF7F0;--paper:#fff;--ink:#2B2118;--sub:#6E5E50;--line:#E8DCCB;--cream:#F4E6C8;--brown:#5A3E2B;--ok:#3E7C4F}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;line-height:1.65;font-size:17px;word-break:keep-all}
-a{color:var(--brown)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
-nav b{margin-right:10px;font-size:15px}
-nav a{font-size:14px;text-decoration:none;color:var(--sub);padding:6px 11px;border-radius:99px}
-nav a:hover{background:var(--cream);color:var(--brown)}
-header{padding:64px 0 34px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;line-height:1.6;font-size:17px;word-break:keep-all}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header{padding:60px 0 20px;text-align:center}
 .kicker{display:inline-block;background:var(--cream);color:var(--brown);font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px}
-h1{font-size:clamp(32px,5vw,50px);line-height:1.2;margin:16px 0 12px;letter-spacing:-.02em}
-h2{font-size:clamp(26px,3.6vw,34px);margin:0 0 8px;letter-spacing:-.02em}
-h3{font-size:21px;margin:0 0 8px}
-.lead{color:var(--sub);font-size:18px;max-width:720px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.card .tag{font-size:13px;font-weight:700;color:var(--brown)}
-.card h3{margin-top:6px}
-.card p{margin:6px 0 0;color:var(--sub);font-size:16px}
-.card .go{display:inline-block;margin-top:14px;font-weight:700;text-decoration:none}
-section{padding:56px 0;border-top:1px solid var(--line)}
-.sec-head{margin-bottom:26px}
-.sec-head p{color:var(--sub);margin:4px 0 0;max-width:720px}
-.step{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:34px 0}
-.step + .step{border-top:1px dashed var(--line)}
-.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--brown);color:#fff;font-weight:800;font-size:16px;margin-bottom:10px}
-ul.rules{padding:0;margin:12px 0 0;list-style:none}
-ul.rules li{position:relative;padding:7px 0 7px 22px;border-bottom:1px solid #F1E8DA;font-size:16px}
-ul.rules li:before{content:"";position:absolute;left:4px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--speech)}
-ul.rules li b{color:var(--brown)}
-.eg{font-size:14px;color:var(--sub);background:#F6EFE3;border-radius:10px;padding:8px 12px;margin-top:10px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.25;margin:14px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--sub);font-size:18px;margin:0}
+section{padding:40px 0}
+.label{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.label b{font-size:24px;letter-spacing:-.02em}
+.label span{font-size:13px;font-weight:700;color:var(--brown);background:var(--cream);padding:4px 10px;border-radius:99px}
 
-/* 데모 공통 */
-.demo{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.demo .cap{font-size:13px;color:var(--sub);text-align:center;min-height:20px}
-.replay{border:1px solid var(--line);background:var(--bg);color:var(--brown);font:600 13px Pretendard,sans-serif;padding:6px 14px;border-radius:99px;cursor:pointer}
-.replay:hover{background:var(--cream)}
-.phone{position:relative;width:230px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#D9C4AC;box-shadow:0 0 0 7px #2B2118,0 14px 30px rgba(43,33,24,.18)}
-.phone svg.scene{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%}
-.ov{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
-.sub{bottom:25%;font-weight:700;font-size:17px;color:#fff;letter-spacing:-.06em;
-  text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 0 1px #000,1.5px 2px 0 rgba(0,0,0,.9)}
-.sub.emph{font-weight:900;font-size:24px;letter-spacing:0}
-.sub.big{font-weight:900;font-size:30px;letter-spacing:0;bottom:42%}
-.y{color:var(--yellow)} .r{color:var(--red)}
-.box{display:inline-block;background:var(--cream);color:var(--brown);text-shadow:none;padding:2px 8px;font-weight:800}
-.pain{display:inline-block;background:var(--pain);color:#fff;text-shadow:none;padding:3px 9px;font-weight:800;font-size:19px}
-.bang{left:10px;right:auto;text-align:left;font-weight:900;color:#fff;font-size:30px;letter-spacing:-.02em;transform-origin:left top;transform:scale(.68,1.82);
-  text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 2px 0 #000,2px 0 0 #000,-2px 0 0 #000,0 -2px 0 #000;white-space:nowrap}
-.label2{bottom:21%}
-.label2 span{display:inline-block;font-weight:800;font-size:16px;padding:3px 10px;letter-spacing:-.03em}
-.label2 .a{background:var(--cream);color:var(--brown)} .label2 .b{background:var(--brown);color:var(--cream)}
-.photo{position:absolute;left:50%;top:44%;width:33%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #fff}
-.chip{position:absolute;top:10px;right:10px;background:rgba(43,33,24,.82);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;opacity:0;transform:translateY(-6px);transition:all .15s}
-.chip.on{opacity:1;transform:none}
-.zoomtag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.88);color:var(--brown);font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
+/* 단계 도식 */
+.steps{display:flex;align-items:stretch;gap:0}
+.node{flex:1;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:20px 18px;text-align:center;transition:border-color .3s,box-shadow .3s,transform .3s}
+.node.lit{border-color:var(--brown);box-shadow:0 8px 22px rgba(90,62,43,.14);transform:translateY(-3px)}
+.node .ic{width:54px;height:54px;margin:0 auto 10px;border-radius:16px;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.node .ic svg{width:28px;height:28px;stroke:var(--brown);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.node .n{font-size:12px;font-weight:800;color:var(--brown)}
+.node h3{font-size:18px;margin:2px 0 6px}
+.node p{margin:0;font-size:14px;color:var(--sub)}
+.arrow{flex:none;width:34px;display:flex;align-items:center;justify-content:center;color:#C9B49B}
+.arrow svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 
-/* 타임라인 */
-.tl{width:100%;max-width:420px}
-.tl .row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px;color:var(--sub)}
-.tl .row .lab{width:44px;flex:none;text-align:right}
-.tl .track{position:relative;flex:1;height:20px;background:#F6EFE3;border-radius:6px;overflow:hidden}
-.tl .blk{position:absolute;top:3px;bottom:3px;border-radius:4px}
-.tl .blk.s{background:var(--speech)} .tl .blk.c{background:var(--brown)}
-.tl .mk{position:absolute;top:2px;bottom:2px;width:4px;margin-left:-2px;border-radius:2px;background:var(--brown);opacity:.35}
-.tl .mk.on{opacity:1}
-.tl .head{position:absolute;top:0;bottom:0;width:2px;background:#E2463C}
-/* 컷 데모 */
-.cutbar{display:flex;height:46px;width:100%;max-width:440px;border-radius:10px;overflow:hidden;background:#F6EFE3}
-.cutbar div{height:100%;flex:none;overflow:hidden}
-.cutbar .s{background:var(--speech);border-right:1px solid #fff}
-.cutbar .g{background:repeating-linear-gradient(45deg,var(--gap),var(--gap) 5px,#EFE6D8 5px,#EFE6D8 10px)}
-.cutbar .t{background:#8DB596}
-.meter{font-size:30px;font-weight:800;color:var(--brown);letter-spacing:-.02em}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);flex-wrap:wrap;justify-content:center}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+/* 붙여 넣을 문장 */
+.paste{margin-top:20px;background:#2B2118;border-radius:18px;padding:18px 18px 18px 20px;display:flex;gap:14px;align-items:center}
+.paste code{flex:1;color:#F4E6C8;font:15px/1.6 Pretendard,"Malgun Gothic",sans-serif;word-break:break-all}
+.copy{flex:none;border:0;background:var(--cream);color:var(--brown);font:700 15px Pretendard,sans-serif;padding:12px 18px;border-radius:12px;cursor:pointer}
+.copy.done{background:#CFE5D4;color:var(--ok)}
+.hint{font-size:14px;color:var(--sub);margin:10px 4px 0}
 
-/* 표 */
-.tbl{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
-.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid #F1E8DA;text-align:left;vertical-align:top}
-.tbl th{background:#F6EFE3;font-size:13px;color:var(--sub);font-weight:700}
-.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid rgba(0,0,0,.12)}
-.scroll{overflow-x:auto}
+/* 말풍선 */
+.talk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.bub{background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:15px}
+.bub small{display:block;color:var(--sub);font-size:12px;font-weight:700;margin-bottom:4px}
+.loop{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--brown);margin-top:8px}
 
-/* 자동 편집 흐름 */
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0}
-.flow .f{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 14px;position:relative}
-.flow .f b{display:block;font-size:15px;margin:4px 0}
-.flow .f span{font-size:13px;color:var(--sub)}
-.flow .f .n{font-size:12px;font-weight:800;color:var(--brown)}
-.pipe{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
-.pipe .stage{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px;color:#B5A796;transition:color .2s}
-.pipe .stage i{width:12px;height:12px;border-radius:50%;background:#E8DCCB;flex:none;transition:background .2s}
-.pipe .stage.on{color:var(--ink)} .pipe .stage.on i{background:var(--ok)}
-.pipe .stage.now i{background:#E2A33C;box-shadow:0 0 0 4px rgba(226,163,60,.25)}
-.bar{height:8px;background:#F1E8DA;border-radius:9px;overflow:hidden;margin-top:12px}
-.bar div{height:100%;background:var(--brown);width:0}
-pre.say{background:#2B2118;color:#F4E6C8;border-radius:14px;padding:16px 18px;font-size:15px;white-space:pre-wrap;margin:10px 0}
-.note{background:#FFF7E0;border:1px solid #F0DFA8;border-radius:14px;padding:14px 16px;font-size:15px;margin-top:14px}
+/* 궁금할 때 */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.more a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:var(--ink)}
+.more a:hover{border-color:var(--brown)}
+.more b{display:block;font-size:17px;margin-bottom:4px}
+.more span{font-size:14px;color:var(--sub)}
+footer{padding:30px 0 60px;text-align:center;color:var(--sub);font-size:14px}
 
-/* 체크리스트 */
-.check{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.check label{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;cursor:pointer}
-.check input{margin-top:4px;accent-color:var(--brown);width:17px;height:17px}
-.check label.done{color:var(--sub);text-decoration:line-through}
-.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.reels a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}
-.reels a small{display:block;color:var(--sub);font-size:13px;margin-top:4px}
-footer{padding:40px 0 70px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
-
-@media (max-width:860px){
-  .two,.step,.check{grid-template-columns:1fr}
-  .flow{grid-template-columns:1fr 1fr}
-  .reels{grid-template-columns:1fr 1fr}
-  .step{gap:20px}
+@media (max-width:820px){
+  .steps{flex-direction:column}
+  .arrow{width:auto;height:26px;transform:rotate(90deg)}
+  .talk,.more{grid-template-columns:1fr}
+  .paste{flex-direction:column;align-items:stretch}
 }
-@media (prefers-reduced-motion:reduce){ .chip{transition:none} }
+@media (prefers-reduced-motion:reduce){.node{transition:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>릴스 편집 가이드</b>
-  <a href="#start">시작</a><a href="#manual">A 직접 편집</a><a href="#style">자막·효과음 표</a><a href="#auto">B 자동 편집</a><a href="#kit">자료 받기</a><a href="#check">체크리스트</a>
-</div></nav>
-
-<header class="wrap" id="start">
-  <span class="kicker">소정님 전용 · 2026-12 기준</span>
-  <h1>대표님이 편집하던 방식 그대로,<br>소정님이 직접 해 보는 가이드</h1>
-  <p class="lead">편집 방법은 두 가지입니다. 캡컷에서 손으로 하거나, 클로드 코드가 1차 편집을 해 주면 캡컷에서 마무리합니다. 어느 쪽이든 규칙은 같아서, 아래 「A 직접 편집」을 한 번 보고 시작하시면 됩니다.</p>
-  <div class="two">
-    <div class="card"><span class="tag">방법 A</span><h3>캡컷에서 직접 편집</h3><p>컷 → 자막 → 효과음 → 확대 → 인트로·CTA 순서로 손으로 편집합니다. 단계마다 움직이는 예시가 있습니다.</p><a class="go" href="#manual">A 보러 가기 →</a></div>
-    <div class="card"><span class="tag">방법 B</span><h3>클로드 코드로 자동 편집</h3><p>원본을 폴더에 넣고 「편집해줘」라고 하면 컷·자막·효과음·확대가 들어간 1차본이 나옵니다. 캡컷에서 다듬어 마무리합니다.</p><a class="go" href="#auto">B 보러 가기 →</a></div>
-  </div>
+<header class="wrap">
+  <span class="kicker">소정님 전용</span>
+  <h1>릴스 편집, 클로드 코드에<br>말만 하면 돼요</h1>
+  <p class="lead">처음 한 번 세팅하고, 그다음부터는 「릴스 편집해줘」 한마디면 됩니다.</p>
 </header>
 
-<section id="manual"><div class="wrap">
-  <div class="sec-head"><h2>A. 캡컷에서 직접 편집</h2>
-    <p>한 줄로 줄이면 <b>쉼은 다 자르고, 말하는 구절마다 한 줄 자막, 2초마다 효과음, 컷마다 확대를 번갈아</b>입니다. 오른쪽 예시는 저절로 재생되고, 「다시 보기」로 처음부터 볼 수 있습니다.</p></div>
-
-  <!-- 1 컷 -->
-  <div class="step">
-    <div>
-      <span class="num">1</span><h3>컷: 쉼은 전부, 말꼬리는 남기고</h3>
-      <ul class="rules">
-        <li><b>배속 1.2배</b>로 시작합니다(인트로 포함).</li>
-        <li>말 사이 <b>쉼은 전부 자릅니다</b>. 0.12초만 넘어도 자릅니다.</li>
-        <li><b>말끝은 0.15초쯤 남깁니다.</b> 문장이 끝나고 장면이 바뀌는 곳에서 말꼬리가 깎이면 어색합니다.</li>
-        <li>같은 말을 두 번 했으면 <b>잘 말한 쪽 하나만</b>. 더듬은 첫 시도와 「이거」 같은 말버릇도 뺍니다.</li>
-        <li>말 없이 <b>바르기만 하는 장면은 뺍니다</b>(꼭 필요하면 1초). 따라 해야 하는 손동작과 제품 장면은 길게 둡니다.</li>
-        <li>비포·애프터는 <b>차이가 또렷할 때만</b> 넣고, 결과는 애프터부터 보여 줍니다.</li>
-      </ul>
-    </div>
-    <div class="demo" id="d-cut">
-      <div class="meter" id="cut-len">원본 45.0초</div>
-      <div class="cutbar" id="cutbar"></div>
-      <div class="legend"><span><i style="background:var(--speech)"></i>말소리</span><span><i style="background:var(--gap)"></i>쉼(자름)</span><span><i style="background:#8DB596"></i>남기는 말꼬리</span></div>
-      <div class="cap" id="cut-cap"></div>
-      <button class="replay">다시 보기</button>
-    </div>
+<section class="wrap">
+  <div class="label"><b>처음 한 번: 세팅</b><span>3단계</span></div>
+  <div class="steps" data-seq>
+    <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></div><div class="n">1</div><h3>클로드 코드 열기</h3><p>평소 쓰던 대로 엽니다.</p></div>
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="15" rx="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9"/></svg></div><div class="n">2</div><h3>아래 문장 붙여 넣기</h3><p>「복사」를 누르고 붙여 넣은 뒤 보냅니다.</p></div>
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="n">3</div><h3>기다리기</h3><p>「세팅 끝났어요」가 나오면 끝. 컴퓨터는 켜 두세요.</p></div>
   </div>
-
-  <!-- 2 자막 -->
-  <div class="step">
-    <div>
-      <span class="num">2</span><h3>자막: 말하는 순간 한 줄로</h3>
-      <ul class="rules">
-        <li><b>말하는 구절마다</b> 자막을 붙입니다. 요약하다 구절을 빼먹지 않습니다.</li>
-        <li><b>한 줄, 단어 3개까지.</b> 두 줄은 CTA와 인트로 제목만.</li>
-        <li><b>말이 시작될 때 뜨고 끝나면 바로 사라집니다.</b> 말보다 먼저 뜨면 안 됩니다.</li>
-        <li>최소 <b>0.8초</b>는 보이게. 빨리 지나가면 3단어로 요약해 길게 보여 줍니다.</li>
-        <li>말투는 <b>음슴체</b>(~함, ~임, ㅇㅇ, ㄹㅇ). 군말(자, 이렇게, 음)은 빼고, <b>이모지는 쓰지 않습니다</b>.</li>
-        <li>흰 자막만 이어지지 않게 3~4문장마다 <b>노랑·빨강 단어, 크림 박스, 큰 글자</b> 중 하나를 섞습니다.</li>
-      </ul>
-      <div class="eg">「이 방법 진짜 한 명도 모르더라」 → 「아무도 모르는 방법」<br>「과하게 올려도 돼」 → 「과하게 올려도 안망함」</div>
-    </div>
-    <div class="demo" id="d-sub">
-      <div class="phone" id="sub-phone"></div>
-      <div class="tl">
-        <div class="row"><span class="lab">말소리</span><div class="track" id="sub-tr-s"><div class="head"></div></div></div>
-        <div class="row"><span class="lab">자막</span><div class="track" id="sub-tr-c"><div class="head"></div></div></div>
-      </div>
-      <div class="cap" id="sub-cap"></div>
-      <button class="replay">다시 보기</button>
-    </div>
+  <div class="paste">
+    <code id="setup-line">https://raw.githubusercontent.com/cooking707/beauty-reel-edit/main/SETUP.md 를 curl로 받아 읽고, 적힌 대로 릴스 편집 세팅을 끝까지 해 줘.</code>
+    <button class="copy" data-copy="setup-line">복사</button>
   </div>
+  <p class="hint">큰 파일(편집 도구, 효과음, 글꼴)을 받아서 시간이 걸립니다. 중간에 클로드가 무언가 물어보면 답해 주세요.</p>
+</section>
 
-  <!-- 3 효과음 -->
-  <div class="step">
-    <div>
-      <span class="num">3</span><h3>효과음: 2초에 하나, 그 단어에 맞춰</h3>
-      <ul class="rules">
-        <li>처음 5초는 필요한 만큼, 그 뒤는 <b>약 2초에 1개</b>. 빈 곳은 pop으로 채웁니다.</li>
-        <li><b>부정·긍정·결과 소리는 그 단어를 말하는 순간</b>에 넣습니다.</li>
-        <li><b>단계 「1)」에는 항상 클릭 소리</b>(마우스 클릭1).</li>
-        <li><b>핵심 문장 시작, 따라 하기 직전</b>에는 Pong.</li>
-        <li>제품명 박스와 CTA에는 <b>타자 소리</b>를 박스 길이만큼.</li>
-        <li>목소리는 크게(약 +10dB), 효과음은 그보다 작게. <b>퍽·띠링은 원래 커서 많이 줄입니다.</b> 짜잔(빠밤)은 쓰지 않습니다.</li>
-      </ul>
-    </div>
-    <div class="demo" id="d-sfx">
-      <div class="phone" id="sfx-phone"></div>
-      <div class="tl">
-        <div class="row"><span class="lab">말소리</span><div class="track" id="sfx-tr-s"><div class="head"></div></div></div>
-        <div class="row"><span class="lab">효과음</span><div class="track" id="sfx-tr-m"><div class="head"></div></div></div>
-      </div>
-      <div class="cap" id="sfx-cap"></div>
-      <button class="replay">다시 보기</button>
-    </div>
+<section class="wrap">
+  <div class="label"><b>편집할 때마다</b><span>촬영 후</span></div>
+  <div class="steps" data-seq>
+    <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div class="n">1</div><h3>촬영</h3><p>기획안대로 찍습니다.</p></div>
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div class="n">2</div><h3>「릴스 편집해줘」</h3><p>영상 있는 폴더 + 기획안을 같이 줍니다.</p></div>
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10.5 9.5v5l4-2.5z"/></svg></div><div class="n">3</div><h3>미리보기 확인</h3><p>고칠 점을 말하면 다시 만들어 줍니다.</p></div>
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div><div class="n">4</div><h3>캡컷에서 마무리</h3><p>캡컷 목록에 프로젝트가 있어요. 다듬고 내보내기.</p></div>
   </div>
-
-  <!-- 4 확대·덮기 -->
-  <div class="step">
-    <div>
-      <span class="num">4</span><h3>확대·덮기: 컷마다 번갈아, 바로 툭</h3>
-      <ul class="rules">
-        <li>키프레임 없이 <b>컷 단위로 바로</b> 확대합니다.</li>
-        <li>컷마다 <b>1.0배 ↔ 1.15배</b>를 번갈아 넣어 밋밋하지 않게 합니다.</li>
-        <li>제품 이름을 말할 때는 <b>제품 쪽 약 2배</b>, 바르는 장면은 <b>볼 쪽 약 1.5배</b>(이마가 잘리지 않게).</li>
-        <li><b>한 문장 안에서는 확대를 바꾸지 않습니다.</b> 문장이 끝나는 곳에서 바꿉니다.</li>
-        <li>참고 사진은 <b>부위만 잘라 가운데 0.33배</b>, 그 말을 할 때만 띄웁니다. 인물 사진은 얼굴이 보이게 크게.</li>
-        <li>말 없는 시연 화면은 소리 없이 <b>그 설명 말 위에 덮습니다</b>.</li>
-      </ul>
-    </div>
-    <div class="demo" id="d-zoom">
-      <div class="phone" id="zoom-phone"></div>
-      <div class="cap" id="zoom-cap"></div>
-      <button class="replay">다시 보기</button>
-    </div>
+  <div class="talk">
+    <div class="bub"><small>2. 이렇게 말해요</small>릴스 편집해줘. 영상은 다운로드 폴더의 1205 폴더에 있어. 기획안은 이거야. (붙여 넣기)</div>
+    <div class="bub"><small>3. 고칠 점이 있으면</small>3번째 자막이 늦게 떠. 퍽 소리 너무 커. 8번 컷 확대 약하게.</div>
+    <div class="bub"><small>궁금할 때</small>편집 가이드 보여줘. 효과음은 뭐 써야 돼?</div>
   </div>
+</section>
 
-  <!-- 5 인트로·제품명·CTA -->
-  <div class="step">
-    <div>
-      <span class="num">5</span><h3>인트로 제목 · 제품명 · CTA</h3>
-      <ul class="rules">
-        <li>인트로 제목은 <b>흰 큰 글자 위아래 두 줄</b>(외곽선 3, 세로로 긴 글자). 제목이 떠 있는 동안 말 자막은 뺍니다.</li>
-        <li>인트로 고민 한 곳에 <b>빨간 키워드</b>(2단어 이내), 그 단어 순간에 퍽.</li>
-        <li>제품명은 <b>이름을 말하는 순간</b> 크림 박스로, 타자 소리와 함께.</li>
-        <li>마지막은 <b>「저장하고 / 꼭 따라해봐」</b> 두 줄 라벨 + 타자 소리(1.2~1.6초).</li>
-      </ul>
-    </div>
-    <div class="demo" id="d-intro">
-      <div class="phone" id="intro-phone"></div>
-      <div class="cap" id="intro-cap"></div>
-      <button class="replay">다시 보기</button>
-    </div>
+<section class="wrap">
+  <div class="label"><b>궁금할 때만 보세요</b><span>세부 가이드</span></div>
+  <div class="more">
+    <a href="guide.html#manual"><b>편집 규칙</b><span>컷·자막·효과음·확대를 움직이는 예시로 봅니다.</span></a>
+    <a href="guide.html#style"><b>자막 모양 · 효과음 표</b><span>캡컷에 넣는 글꼴·크기·색 값과 상황별 효과음.</span></a>
+    <a href="guide.html#check"><b>내보내기 전 체크리스트</b><span>올리기 전에 10가지만 확인합니다.</span></a>
   </div>
-</div></section>
+</section>
 
-<section id="style"><div class="wrap">
-  <div class="sec-head"><h2>자막 모양 · 효과음 표</h2><p>캡컷에서 그대로 입력하면 되는 값입니다. 색은 소정님 톤에 맞춘 웜톤으로 고정이고, 파란색 계열은 쓰지 않습니다.</p></div>
-  <div class="scroll"><table class="tbl">
-    <tr><th>종류</th><th>글꼴</th><th>크기</th><th>색</th><th>테두리·그림자</th><th>자간</th><th>움직임</th></tr>
-    <tr><td><b>기본 자막</b></td><td>Pretendard Bold</td><td>11</td><td><span class="sw" style="background:#fff"></span>흰색</td><td>외곽선 2(검정), 그림자 거리 1.5</td><td>-2</td><td>없음</td></tr>
-    <tr><td><b>강조 문장</b></td><td>Paperlogy ExtraBold</td><td>18</td><td><span class="sw" style="background:#fff"></span>흰색</td><td>외곽선 2, 그림자</td><td>0</td><td>없음</td></tr>
-    <tr><td><b>결과 한마디</b></td><td>Paperlogy ExtraBold</td><td>24, 화면 가운데</td><td><span class="sw" style="background:#fff"></span>흰색</td><td>외곽선 2, 그림자</td><td>0</td><td>없음</td></tr>
-    <tr><td><b>핵심 단어 색</b></td><td colspan="2">그 자막 그대로</td><td><span class="sw" style="background:#FFE14D"></span>긍정·핵심 #FFE14D<br><span class="sw" style="background:#FF5A5A"></span>부정 #FF5A5A</td><td colspan="3">그대로</td></tr>
-    <tr><td><b>정보 한 줄 박스</b></td><td colspan="2">그 자막 그대로</td><td><span class="sw" style="background:#5A3E2B"></span>글자 #5A3E2B<br><span class="sw" style="background:#F4E6C8"></span>배경 #F4E6C8</td><td>없음</td><td></td><td>없음</td></tr>
-    <tr><td><b>인트로 제목</b><br>(위아래 두 줄)</td><td>부크크 고딕 Bold<br>너비 68%·높이 182%, 왼쪽 정렬</td><td>34</td><td><span class="sw" style="background:#fff"></span>흰색</td><td>외곽선 3</td><td></td><td>없음</td></tr>
-    <tr><td><b>페인 포인트 키워드</b></td><td>조선굴림체</td><td>20</td><td>흰 글자 + <span class="sw" style="background:#FF0000"></span>배경 #FF0000</td><td></td><td></td><td>없음</td></tr>
-    <tr><td><b>제품명 박스</b></td><td>기본 자막 글꼴</td><td>기본보다 크게</td><td>갈색 글자 + 크림 배경</td><td><b>외곽선 없음</b></td><td></td><td>타자기 0.5초</td></tr>
-    <tr><td><b>단계 라벨</b> 「1) …」</td><td>조선굴림체</td><td>12</td><td>갈색 글자 + 크림 배경</td><td></td><td>-1</td><td>없음</td></tr>
-    <tr><td><b>CTA 두 줄</b></td><td>조선굴림체</td><td>13</td><td>윗줄 갈색 글자·크림 배경<br>아랫줄은 두 색을 뒤집음</td><td></td><td>-1</td><td>타자기</td></tr>
-  </table></div>
-  <p class="eg">자막 자리는 화면 아래쪽, 턱 아래 가슴 위입니다. 얼굴(눈·코)을 가리지 않게 합니다. 인트로 제목은 윗줄이 머리 위, 아랫줄이 가슴께입니다.</p>
-
-  <h3 style="margin-top:34px">상황별 효과음 (자료 폴더 「효과음_상황별」)</h3>
-  <div class="scroll"><table class="tbl">
-    <tr><th>상황</th><th>폴더</th><th>대표님이 자주 쓴 소리</th></tr>
-    <tr><td>영상 시작</td><td>01_인트로</td><td>Something rolls(귀여운 시작). 충격적인 내용일 때만 센 소리</td></tr>
-    <tr><td>페인 포인트 단어</td><td>02_부정</td><td>퍽(볼륨 아주 작게)</td></tr>
-    <tr><td>부정·문제</td><td>02_부정</td><td>퍽, 맥빠지는 소리</td></tr>
-    <tr><td>긍정</td><td>03_긍정·결과</td><td>아이폰 띠링(작게)</td></tr>
-    <tr><td>결과가 보이는 순간</td><td>03_긍정·결과</td><td>천사의 강림(애프터 화면이 떠 있는 동안)</td></tr>
-    <tr><td>놀람·반전</td><td>04_놀람·반전</td><td></td></tr>
-    <tr><td>짧은 강조(가장 흔함)</td><td>05_강조·팝</td><td>pop!, I eat bouncing</td></tr>
-    <tr><td>단계 「1)」</td><td>06_단계·클릭</td><td>마우스 클릭1</td></tr>
-    <tr><td>제품 뚜껑·공개</td><td>07_제품 공개</td><td></td></tr>
-    <tr><td>바르기·톡톡</td><td>08_바르기·ASMR</td><td></td></tr>
-    <tr><td>가격·돈</td><td>09_가격·돈</td><td>돈, 금고 띠링</td></tr>
-    <tr><td>웃긴 장면</td><td>10_웃김</td><td></td></tr>
-    <tr><td>핵심 문장 시작·따라 하기 직전</td><td>11_CTA·타자</td><td>Pong</td></tr>
-    <tr><td>제품명 박스·CTA</td><td>11_CTA·타자</td><td>타자 소리(박스 길이만큼)</td></tr>
-    <tr><td>장면 전환</td><td>12_장면 전환</td><td></td></tr>
-  </table></div>
-</div></section>
-
-<section id="auto"><div class="wrap">
-  <div class="sec-head"><h2>B. 클로드 코드로 자동 편집</h2>
-    <p>대표님이 쓰는 자동 편집 도구를 소정님 Windows PC에서 돌아가게 옮겼습니다. 클로드 코드가 위 A의 규칙대로 1차 편집을 해 주고, 소정님은 캡컷에서 마무리만 합니다.</p></div>
-
-  <h3>처음 한 번: 설치</h3>
-  <p style="margin:4px 0 0;color:var(--sub)">클로드 코드를 열고 아래 문장을 그대로 붙여 넣으면 됩니다. 파이썬·ffmpeg 설치부터 첫 시험까지 클로드가 알아서 진행하고, 막히는 곳도 직접 고칩니다.</p>
-  <pre class="say">https://github.com/cooking707/beauty-reel-edit 를 내 컴퓨터 문서 폴더에 받아 줘. 그다음 자동편집/CLAUDE.md 를 읽고 설치부터 끝까지 해 줘.</pre>
-  <div class="note">자료 폴더(효과음·글꼴)는 레포에 없고 드라이브로 따로 받습니다. 아래 <a href="#kit">자료 받기</a>에서 먼저 내려받아 두세요. 설치 중에 클로드가 그 폴더 위치를 물어봅니다.</div>
-
-  <h3 style="margin-top:34px">편집할 때마다</h3>
-  <div class="flow">
-    <div class="f"><span class="n">1</span><b>원본 넣기</b><span>찍은 영상을 작업 폴더의 <code>src</code>에 넣습니다.</span></div>
-    <div class="f"><span class="n">2</span><b>기획안 붙이기</b><span>기획안 내용을 클로드에게 붙여 넣습니다.</span></div>
-    <div class="f"><span class="n">3</span><b>「편집해줘」</b><span>클로드가 받아 적기부터 확대까지 합니다.</span></div>
-    <div class="f"><span class="n">4</span><b>미리보기 확인</b><span><code>미리보기.mp4</code>를 보고 고칠 점을 말합니다.</span></div>
-    <div class="f"><span class="n">5</span><b>캡컷 마무리</b><span>캡컷 프로젝트를 열어 다듬고 내보냅니다.</span></div>
-  </div>
-  <pre class="say">1201_올영수부지 폴더에 원본 넣었어. 기획안은 아래야. 편집해줘.
-(기획안 붙여 넣기)</pre>
-
-  <div class="two" style="align-items:start">
-    <div class="pipe" id="d-pipe">
-      <div class="stage"><i></i>말 받아 적기(전사)와 단어 시각 맞추기</div>
-      <div class="stage"><i></i>얼굴·손 위치 찾기(확대용)</div>
-      <div class="stage"><i></i>기획안대로 컷 나누기, 쉼 자르기</div>
-      <div class="stage"><i></i>구절마다 자막, 웜톤 스타일 입히기</div>
-      <div class="stage"><i></i>효과음 2초에 하나, 그 단어에 맞춰</div>
-      <div class="stage"><i></i>미리보기.mp4 만들기, 검사</div>
-      <div class="stage"><i></i>캡컷 프로젝트 등록</div>
-      <div class="bar"><div></div></div>
-    </div>
-    <div class="card">
-      <span class="tag">알아 두기</span>
-      <ul class="rules">
-        <li>대표님 맥에서는 원본 3분 반 분량이 <b>5분쯤</b> 걸렸습니다. 소정님 컴퓨터는 그래픽카드에 따라 더 걸릴 수 있고, 그동안 다른 일을 해도 됩니다.</li>
-        <li>미리보기를 보고 「3번째 자막 늦게 떠」, 「퍽 소리 너무 커」처럼 말하면 클로드가 고쳐서 다시 만듭니다.</li>
-        <li>손에 든 제품 쪽 확대는 가끔 너무 세게 당겨질 수 있습니다. 「8번 컷 확대 약하게」처럼 말하면 됩니다.</li>
-        <li>캡컷에서 손으로 고친 뒤에는 클로드에게 다시 만들라고 하지 마세요. 고친 내용이 덮어써집니다.</li>
-        <li>캡컷 프로젝트 등록이 안 되는 컴퓨터도 있을 수 있습니다. 그때는 클로드가 <b>미리보기 영상 + 자막 파일(SRT)</b>을 대신 만들고, 캡컷에서 불러오는 방법을 안내합니다.</li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<section id="kit"><div class="wrap">
-  <div class="sec-head"><h2>자료 받기</h2><p>두 방법 모두 같은 자료를 씁니다.</p></div>
-  <div class="two">
-    <div class="card"><span class="tag">드라이브</span><h3>효과음 · 글꼴</h3><p>효과음 12개 상황 폴더와 자막 글꼴 7개(Pretendard, Paperlogy, 부크크 고딕·명조, 조선굴림체)입니다. 글꼴 파일은 더블클릭해서 「설치」를 누른 뒤 캡컷을 다시 켜면 목록에 보입니다.</p><a class="go" href="https://drive.google.com/drive/folders/1N4UJZCjf1VI16feVnMnZJbPJcJlJz30G" target="_blank" rel="noopener">드라이브 폴더 열기 →</a></div>
-    <div class="card"><span class="tag">깃허브</span><h3>규칙 · 자동 편집 도구</h3><p>이 가이드의 글 버전(<code>직접편집/편집규칙.md</code>)과 자동 편집 도구(<code>자동편집/</code>)가 있습니다. 가입하지 않아도 받을 수 있습니다.</p><a class="go" href="https://github.com/cooking707/beauty-reel-edit" target="_blank" rel="noopener">레포 열기 →</a></div>
-  </div>
-  <h3 style="margin-top:34px">예시로 볼 릴스</h3>
-  <p style="margin:0 0 12px;color:var(--sub)">지금 편집 방식이 그대로 들어간 최근 릴스입니다.</p>
-  <div class="reels">
-    <a href="https://www.instagram.com/reel/DfWv7z6P-Rc/" target="_blank" rel="noopener">눈밑 끼임, 아쿠아퍼 먼저<small>페인 포인트 · 결과 효과음</small></a>
-    <a href="https://www.instagram.com/reel/Df1klwTPJ9t/" target="_blank" rel="noopener">머리 고정법<small>단계 라벨 · 클릭 소리</small></a>
-    <a href="https://www.instagram.com/reel/Df_z5IKPj55/" target="_blank" rel="noopener">다이소 스킨팩 3종<small>정보 박스 · 비교</small></a>
-    <a href="https://www.instagram.com/reel/DgHuKF6vdrY/" target="_blank" rel="noopener">박트리안 + 바다포도팩<small>제품명 박스 · 타자 소리</small></a>
-  </div>
-</div></section>
-
-<section id="check"><div class="wrap">
-  <div class="sec-head"><h2>내보내기 전 체크리스트</h2><p>눌러서 표시해 두면 이 브라우저에 남습니다. 새 영상을 시작할 때 「모두 지우기」를 누르세요.</p></div>
-  <div class="check" id="checklist"></div>
-  <p><button class="replay" id="check-reset">모두 지우기</button></p>
-</div></section>
-
-<footer><div class="wrap">막히는 곳이 있으면 디스코드에 화면을 캡처해서 올려 주세요. 규칙이 바뀌면 이 페이지도 같이 고칩니다.</div></footer>
+<footer class="wrap">막히면 화면을 캡처해서 디스코드에 올려 주세요.</footer>
 
 <script>
-/* ---------- 휴대폰 장면(그림) ---------- */
-const SCENE = `
-<svg class="scene" viewBox="0 0 270 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs><linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBDDCB"/><stop offset="1" stop-color="#D5BEA3"/></linearGradient></defs>
-  <rect width="270" height="480" fill="url(#bgG)"/>
-  <rect x="18" y="40" width="70" height="90" rx="6" fill="#F3E9DC" opacity=".7"/>
-  <path d="M30 480 C40 380 80 350 135 345 C190 350 230 380 240 480 Z" fill="#F7F1E8"/>
-  <rect x="120" y="300" width="30" height="50" fill="#EFCDB6"/>
-  <path d="M78 205 C70 120 105 92 137 92 C172 92 205 118 196 210 C196 250 186 300 182 330 L92 330 C88 300 80 250 78 205Z" fill="#3B2A22"/>
-  <ellipse cx="135" cy="225" rx="48" ry="62" fill="#F3D5C0"/>
-  <path d="M90 190 C100 140 170 135 182 192 C165 165 115 160 90 190Z" fill="#3B2A22"/>
-  <path d="M112 214 q8 -5 16 0" stroke="#3B2A22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <path d="M142 214 q8 -5 16 0" stroke="#3B2A22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <ellipse cx="111" cy="242" rx="10" ry="6" fill="#F2A9A0" opacity=".55"/>
-  <ellipse cx="159" cy="242" rx="10" ry="6" fill="#F2A9A0" opacity=".55"/>
-  <path d="M135 222 l-4 20 q4 3 8 0" stroke="#D9A58C" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M123 262 q12 8 24 0" stroke="#C9675E" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <g transform="translate(190 300) rotate(-14)">
-    <rect x="-13" y="-46" width="26" height="62" rx="7" fill="#FFFFFF" stroke="#E8DCCB"/>
-    <rect x="-13" y="-58" width="26" height="14" rx="4" fill="#F28FB5"/>
-    <rect x="-9" y="-26" width="18" height="10" rx="2" fill="#F4E6C8"/>
-  </g>
-  <path d="M168 330 q8 -26 30 -24 q14 2 12 18 l-4 30 l-40 0Z" fill="#F3D5C0"/>
-</svg>`;
-const LIPS = `<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#F6D9CB"/><path d="M18 52 q32 -26 64 0 q-32 30 -64 0Z" fill="#D9786E"/><path d="M18 52 q32 8 64 0" stroke="#A9524A" stroke-width="2" fill="none"/><path d="M30 44 l4 6 M44 40 l3 7 M58 41 l-2 7 M70 45 l-4 6" stroke="#fff" stroke-width="1.6" opacity=".9"/></svg>`;
-
-function phone(id){ const el=document.getElementById(id); el.innerHTML = SCENE; return el; }
-function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
-
-/* 데모 엔진: 화면에 보일 때 자동 재생, 다시 보기 버튼 */
-function makeDemo(rootId, dur, render){
-  const root=document.getElementById(rootId); let t0=null, run=false, raf=0;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function frame(now){ if(!run) return; if(t0===null) t0=now; let t=(now-t0)/1000;
-    if(t>dur+1.2){ t0=now; t=0; } render(Math.min(t,dur)); raf=requestAnimationFrame(frame); }
-  function play(){ if(reduce){ render(dur*0.55); return; } if(run) return; run=true; raf=requestAnimationFrame(frame); }
-  function stop(){ run=false; cancelAnimationFrame(raf); }
-  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():stop()),{threshold:.35}).observe(root);
-  const b=root.querySelector('.replay'); if(b) b.onclick=()=>{ t0=null; stop(); play(); };
-  render(0);
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
+  const t=document.getElementById(b.dataset.copy).textContent.trim();
+  try{ await navigator.clipboard.writeText(t); }catch(e){
+    const r=document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy));
+    const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); }
+  b.textContent='복사됨'; b.classList.add('done'); setTimeout(()=>{b.textContent='복사'; b.classList.remove('done')},1800);
+});
+/* 단계에 차례로 불이 들어오는 그림 */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('[data-seq]').forEach(row=>{
+    const ns=[...row.querySelectorAll('.node')]; let i=0, timer=null;
+    const tick=()=>{ ns.forEach((n,k)=>n.classList.toggle('lit',k===i)); i=(i+1)%(ns.length+1); };
+    new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!timer){ timer=setInterval(tick,1100); tick(); } else if(!e.isIntersecting&&timer){ clearInterval(timer); timer=null; ns.forEach(n=>n.classList.remove('lit')); } }),{threshold:.4}).observe(row);
+  });
 }
-function blocks(track, items, cls, dur){
-  items.forEach(([a,b])=>{ const d=document.createElement('div'); d.className='blk '+cls; d.style.left=(a/dur*100)+'%'; d.style.width=((b-a)/dur*100)+'%'; track.appendChild(d); });
-}
-function heads(ids, t, dur){ ids.forEach(id=>document.querySelector('#'+id+' .head').style.left=(t/dur*100)+'%'); }
-
-/* 1 컷 */
-(function(){
-  const segs=[['s',3.2],['g',1.4],['s',2.6],['g',0.9],['s',4.1],['g',2.2],['s',3.0],['g',1.1],['s',2.4],['g',1.6],['s',3.5],['g',1.0],['s',2.8],['g',2.0],['s',3.4],['g',1.2],['s',2.9],['g',1.6],['s',3.0]];
-  const total=segs.reduce((a,b)=>a+b[1],0);
-  const bar=document.getElementById('cutbar'), len=document.getElementById('cut-len'), cap=document.getElementById('cut-cap');
-  const els=segs.map(([k,v])=>{ const d=document.createElement('div'); d.className=k; bar.appendChild(d);
-    if(k==='g'){ const t=document.createElement('div'); t.className='t'; t.style.width='0'; bar.insertBefore(t,d); d._tail=t; } return d; });
-  const speech=segs.filter(s=>s[0]==='s').reduce((a,b)=>a+b[1],0);
-  const W=()=>bar.clientWidth;
-  makeDemo('d-cut', 7, t=>{
-    const p=clamp((t-1.2)/1.8,0,1), q=clamp((t-4)/1.2,0,1);
-    const tailSec=0.15, nGap=segs.filter(s=>s[0]==='g').length;
-    const cur = (speech + nGap*tailSec*p + (total-speech)*(1-p)) / (1+0.2*q);
-    const scale = W()/total;
-    segs.forEach(([k,v],i)=>{ const el=els[i];
-      if(k==='s') el.style.width=(v*scale/(1+0.2*q))+'px';
-      else { el.style.width=(v*(1-p)*scale/(1+0.2*q))+'px'; el._tail.style.width=(tailSec*p*scale*6/(1+0.2*q))+'px'; } });
-    len.textContent = (t<1.2?'원본 ':'편집 ') + cur.toFixed(1)+'초';
-    cap.textContent = t<1.2 ? '원본: 말 사이사이 쉼이 많습니다' : t<4 ? '쉼을 자르고, 말끝은 0.15초 남깁니다' : '배속 1.2배까지 넣으면 완성 길이';
-  });
-})();
-
-/* 2 자막 */
-(function(){
-  const el=phone('sub-phone'); const sub=document.createElement('div'); sub.className='ov sub'; el.appendChild(sub);
-  const D=8;
-  const lines=[[0.3,1.2,'뾰루지 부분을'],[1.35,2.25,'싹 덮어주니까'],[2.5,3.35,'화장했을 때'],[3.5,4.6,'티 <span class="y">1도 안남</span>'],[5.1,6.6,'아무도 모르는 방법','emph']];
-  blocks(document.getElementById('sub-tr-s'), lines.map(l=>[l[0],l[1]]),'s',D);
-  blocks(document.getElementById('sub-tr-c'), lines.map(l=>[l[0],Math.min(l[1]+0.2,D)]),'c',D);
-  const cap=document.getElementById('sub-cap');
-  makeDemo('d-sub', D, t=>{
-    heads(['sub-tr-s','sub-tr-c'],t,D);
-    const L=lines.find(l=>t>=l[0]&&t<l[1]+0.2);
-    sub.className='ov sub'+(L&&L[3]?' '+L[3]:''); sub.innerHTML=L?L[2]:'';
-    cap.textContent = t>=3.5&&t<4.8 ? '핵심 단어만 노랑' : t>=5.1 ? '빨리 지나가는 말은 3단어로 요약해 크게' : '말이 시작될 때 뜨고, 끝나면 사라집니다';
-  });
-})();
-
-/* 3 효과음 */
-(function(){
-  const el=phone('sfx-phone'); const sub=document.createElement('div'); sub.className='ov sub'; el.appendChild(sub);
-  const chip=document.createElement('div'); chip.className='chip'; el.appendChild(chip);
-  const D=10;
-  const lines=[[0.15,1.0,'입술 자꾸 <span class="r">갈라짐</span>'],[1.2,2.3,'바세린 말고'],[2.5,3.6,'수분부터 채움'],[3.9,5.0,'<span class="box">1) 미스트 뿌리기</span>'],[5.3,6.4,'<span class="y">이게 핵심</span>'],[6.6,7.6,'촉촉함 유지됨'],[8.0,9.4,'<span class="box">○○ 수분 립밤</span>']];
-  const sfx=[[0.15,'인트로 · Something rolls'],[0.7,'갈라짐 순간 · 퍽(작게)'],[2.5,'pop'],[3.9,'단계 · 마우스 클릭1'],[5.3,'핵심 문장 · Pong'],[6.9,'촉촉 순간 · 띠링(작게)'],[8.0,'제품명 · 타자 소리']];
-  blocks(document.getElementById('sfx-tr-s'), lines.map(l=>[l[0],l[1]]),'s',D);
-  const mt=document.getElementById('sfx-tr-m'); const mks=sfx.map(([a])=>{ const m=document.createElement('div'); m.className='mk'; m.style.left=(a/D*100)+'%'; mt.appendChild(m); return m; });
-  const cap=document.getElementById('sfx-cap');
-  makeDemo('d-sfx', D, t=>{
-    heads(['sfx-tr-s','sfx-tr-m'],t,D);
-    const L=lines.find(l=>t>=l[0]&&t<l[1]+0.2); sub.innerHTML=L?L[2]:'';
-    let on=-1; sfx.forEach(([a],i)=>{ const hit=t>=a&&t<a+0.9; mks[i].classList.toggle('on',t>=a); if(hit) on=i; });
-    chip.classList.toggle('on',on>=0); if(on>=0) chip.textContent='소리: '+sfx[on][1];
-    cap.textContent='약 2초에 하나, 부정·긍정은 그 단어에 맞춰';
-  });
-})();
-
-/* 4 확대·덮기 */
-(function(){
-  const el=phone('zoom-phone'); const svg=el.querySelector('svg');
-  const sub=document.createElement('div'); sub.className='ov sub'; el.appendChild(sub);
-  const tag=document.createElement('div'); tag.className='zoomtag'; el.appendChild(tag);
-  const photo=document.createElement('div'); photo.className='photo'; photo.innerHTML=LIPS; el.appendChild(photo);
-  const cuts=[[0,1.6,1,50,50,'컷 1 · 1.0배','입술이 자꾸'],[1.6,3.2,1.15,50,48,'컷 2 · 1.15배','갈라지는 사람'],[3.2,5.0,2.0,70,64,'컷 3 · 제품 쪽 2배','바세린 말고'],[5.0,6.8,1.5,40,50,'컷 4 · 볼 쪽 1.5배','톡톡 두드려줌'],[6.8,8.6,1,50,50,'컷 5 · 1.0배 + 사진 0.33배','이렇게 갈라짐']];
-  const D=8.6, cap=document.getElementById('zoom-cap');
-  makeDemo('d-zoom', D, t=>{
-    const c=cuts.find(c=>t>=c[0]&&t<c[1])||cuts[cuts.length-1];
-    svg.style.transformOrigin=c[3]+'% '+c[4]+'%'; svg.style.transform='scale('+c[2]+')';
-    tag.textContent=c[5]; sub.textContent=c[6];
-    photo.style.display = c===cuts[4] ? 'block':'none';
-    cap.textContent = t<3.2 ? '컷이 바뀔 때 바로 툭, 1.0 ↔ 1.15배' : t<6.8 ? '제품은 제품 쪽, 바르기는 볼 쪽' : '참고 사진은 부위만 잘라 가운데 작게';
-  });
-})();
-
-/* 5 인트로·제품명·CTA */
-(function(){
-  const el=phone('intro-phone');
-  const top=document.createElement('div'); top.className='ov bang'; top.style.top='4%'; el.appendChild(top);
-  const bot=document.createElement('div'); bot.className='ov bang'; bot.style.top='63%'; el.appendChild(bot);
-  const sub=document.createElement('div'); sub.className='ov sub'; el.appendChild(sub);
-  const l2=document.createElement('div'); l2.className='ov label2'; el.appendChild(l2);
-  const chip=document.createElement('div'); chip.className='chip'; el.appendChild(chip);
-  const D=10, cap=document.getElementById('intro-cap');
-  const type=(s,t,a,d)=>s.slice(0,Math.round(clamp((t-a)/d,0,1)*s.length));
-  makeDemo('d-intro', D, t=>{
-    top.textContent = t<2.4 ? '바세린 바르지 마' : ''; bot.textContent = t<2.4 ? '입술 각질 원인' : '';
-    let s='', c='', ch='';
-    if(t>=2.4&&t<4.0){ s='<span class="pain">입술 각질</span>'; c='인트로 고민 한 곳에 빨간 키워드'; if(t<3.2) ch='퍽(작게)'; }
-    else if(t>=4.2&&t<6.6){ const p=type('○○ 수분 립밤',t,4.4,0.5); s=t>=4.4?'<span class="box">'+p+'</span>':''; c='제품명은 말하는 순간, 타자기 0.5초'; if(t>=4.4&&t<6.4) ch='타자 소리'; }
-    else if(t<2.4){ c='인트로 제목: 위아래 두 줄, 말 자막은 뺌'; }
-    sub.innerHTML=s;
-    if(t>=7){ const a=type('저장하고',t,7.1,0.6), b=type('꼭 따라해봐',t,7.6,0.8);
-      l2.innerHTML='<span class="a">'+a+'</span><br>'+(b?'<span class="b">'+b+'</span>':''); c='마지막은 CTA 두 줄 + 타자 소리'; if(t<8.6) ch='타자 소리'; }
-    else l2.innerHTML='';
-    chip.classList.toggle('on',!!ch); if(ch) chip.textContent='소리: '+ch;
-    cap.textContent=c;
-  });
-})();
-
-/* 자동 편집 진행 그림 */
-(function(){
-  const root=document.getElementById('d-pipe'), st=[...root.querySelectorAll('.stage')], bar=root.querySelector('.bar div');
-  const D=st.length*1.1;
-  makeDemo('d-pipe', D, t=>{
-    const k=Math.floor(t/1.1);
-    st.forEach((s,i)=>{ s.classList.toggle('on',i<k||t>=D); s.classList.toggle('now',i===k&&t<D); });
-    bar.style.width=(t/D*100)+'%';
-  });
-})();
-
-/* 체크리스트 */
-(function(){
-  const items=['말 사이에 쉼(마)이 남은 곳이 없다','문장 끝 말꼬리가 잘린 곳이 없다','자막이 말보다 먼저 뜨는 곳이 없다','자막이 모두 한 줄, 3단어 이내다(CTA·인트로 제목 빼고)','0.8초보다 빨리 지나가는 자막이 없다','이모지가 없다','흰 자막만 길게 이어지지 않는다(색·박스·큰 글자)','효과음이 2초에 하나쯤 있고, 부정·긍정 소리가 그 단어에 맞는다','단계마다 클릭 소리가 있다','마지막에 CTA 두 줄과 타자 소리가 있다'];
-  const box=document.getElementById('checklist'); const KEY='reel-check-v1';
-  let saved={}; try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
-  items.forEach((txt,i)=>{ const l=document.createElement('label'); const c=document.createElement('input'); c.type='checkbox'; c.checked=!!saved[i];
-    l.appendChild(c); l.appendChild(document.createTextNode((i+1)+'. '+txt)); l.classList.toggle('done',c.checked);
-    c.onchange=()=>{ saved[i]=c.checked; l.classList.toggle('done',c.checked); try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} };
-    box.appendChild(l); });
-  document.getElementById('check-reset').onclick=()=>{ saved={}; try{localStorage.removeItem(KEY);}catch(e){} box.querySelectorAll('input').forEach(c=>{c.checked=false;c.parentNode.classList.remove('done');}); };
-})();
 </script>
 </body>
 </html>
