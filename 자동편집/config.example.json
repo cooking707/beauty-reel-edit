@@ -1,0 +1,9 @@
+{
+ "_설명": "이 파일을 복사해 config.json으로 저장하고 경로를 내 컴퓨터에 맞게 고친다. 경로 구분은 / 로 쓴다.",
+ "sfx_dir": "C:/reel/효과음_상황별",
+ "font_dir": "C:/reel/글꼴",
+ "capcut_projects_dir": "%LOCALAPPDATA%/CapCut/User Data/Projects/com.lveditor.draft",
+ "jobs_dir": "C:/reel/jobs",
+ "whisper_model": "large-v3",
+ "asr": "auto"
+}

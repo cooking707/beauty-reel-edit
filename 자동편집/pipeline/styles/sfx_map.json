@@ -1,0 +1,322 @@
+{
+ "opening": [
+  [
+   "01_인트로/[캡컷] Something rolls, makeover #2(843485).mp3",
+   0.81,
+   1.2
+  ],
+  [
+   "01_인트로/[캡컷] Culin. It looks like a light bulb mark is on the head..mp3",
+   0.92,
+   1.2
+  ],
+  [
+   "01_인트로/[캡컷] Bubbles _ Sound of bubbles_001(1023096).mp3",
+   0.4,
+   1.2
+  ]
+ ],
+ "shock": [
+  [
+   "01_인트로/폭탄발언.mp3",
+   0.39,
+   1.0
+  ],
+  [
+   "01_인트로/[캡컷] The sound of tapping the central part of the leather of a Japanese musical instrument Kotsuzumi(1176635).mp3",
+   0.75,
+   1.0
+  ]
+ ],
+ "hook": [
+  [
+   "03_긍정·결과/아이폰 띠링~.mp3",
+   1.0,
+   1.0
+  ],
+  [
+   "03_긍정·결과/띠용_벨소리.wav",
+   0.27,
+   1.0
+  ]
+ ],
+ "hook2": [
+  [
+   "05_강조·팝/ding.MP3",
+   0.26,
+   0.8
+  ],
+  [
+   "05_강조·팝/버튼음1.mp3",
+   1.0,
+   0.6
+  ]
+ ],
+ "pong": [
+  [
+   "11_CTA·타자/[캡컷] Pong (sound effects such as pop-ups and telops).mp3",
+   1.67,
+   0.77
+  ]
+ ],
+ "pop": [
+  [
+   "05_강조·팝/[캡컷] pop! (tapping the mouth with a hand)(912415).mp3",
+   1.0,
+   0.4
+  ],
+  [
+   "05_강조·팝/[캡컷] Poyoi (jump, speech bubble, telop).mp3",
+   0.5,
+   0.47
+  ],
+  [
+   "05_강조·팝/[캡컷] Bubble 03(1167466).mp3",
+   0.99,
+   1.0
+  ],
+  [
+   "05_강조·팝/[캡컷] Puy! Interval F Length_ 500ms(1092718).mp3",
+   0.58,
+   1.0
+  ],
+  [
+   "05_강조·팝/[캡컷] Something Rolls, Transformation #4(843483).mp3",
+   1.01,
+   1.0
+  ]
+ ],
+ "negative": [
+  [
+   "02_부정/퍽.mp3",
+   0.1,
+   0.45
+  ],
+  [
+   "02_부정/맥빠지는.mp3",
+   2.8,
+   1.2
+  ],
+  [
+   "10_웃김/Bonk Sound Effect.mp3",
+   0.49,
+   0.9
+  ],
+  [
+   "02_부정/어이없을 때.wav",
+   0.6,
+   1.16
+  ],
+  [
+   "02_부정/[캡컷] 오답.mp3",
+   1.01,
+   0.4
+  ],
+  [
+   "02_부정/[캡컷] Buzzer sound to represent incorrect answer in quiz(476383).mp3",
+   1.22,
+   0.97
+  ],
+  [
+   "02_부정/[캡컷] Failure incorrect trumpet(931707).mp3",
+   0.45,
+   1.0
+  ],
+  [
+   "02_부정/[캡컷] Failure (Comical _ Cute _ Sorry).mp3",
+   0.65,
+   1.0
+  ],
+  [
+   "02_부정/[캡컷] Space _ SF _ Boing _ Short and Simple Sound Effect(1121226).mp3",
+   0.52,
+   1.0
+  ]
+ ],
+ "pain": [
+  [
+   "02_부정/퍽.mp3",
+   0.1,
+   0.45
+  ]
+ ],
+ "step": [
+  [
+   "06_단계·클릭/마우스 클릭1.wav",
+   0.67,
+   0.5
+  ]
+ ],
+ "positive": [
+  [
+   "03_긍정·결과/아이폰 띠링~.mp3",
+   1.8,
+   1.2
+  ],
+  [
+   "03_긍정·결과/띠용_벨소리.wav",
+   1.6,
+   1.0
+  ],
+  [
+   "03_긍정·결과/[캡컷] Glitter sound 02 _ magic _ star _ cute(884513).mp3",
+   1.19,
+   1.0
+  ],
+  [
+   "03_긍정·결과/[캡컷] [Kirarin] Cute glitter chime(1179416).mp3",
+   0.83,
+   1.0
+  ],
+  [
+   "03_긍정·결과/[캡컷] Kirarin glitter star Glocken 5.mp3",
+   0.69,
+   1.0
+  ]
+ ],
+ "result": [
+  [
+   "03_긍정·결과/천사의 강림.mp3",
+   1.0,
+   1.8
+  ],
+  [
+   "03_긍정·결과/[캡컷] Yay! Energetic children(1011045).mp3",
+   0.53,
+   1.5
+  ]
+ ],
+ "money": [
+  [
+   "09_가격·돈/돈.wav",
+   0.88,
+   1.0
+  ],
+  [
+   "09_가격·돈/[캡컷] Money payment sound (payment sound).mp3",
+   1.53,
+   1.0
+  ]
+ ],
+ "surprise": [
+  [
+   "05_강조·팝/[캡컷] I eat _ bouncing.mp3",
+   0.64,
+   1.0
+  ],
+  [
+   "04_놀람·반전/[캡컷] Surprised horror sound(1120446).mp3",
+   0.56,
+   1.0
+  ],
+  [
+   "04_놀람·반전/[캡컷] Stop sound from record fast-forward.mp3",
+   0.43,
+   1.0
+  ]
+ ],
+ "note": [
+  [
+   "06_단계·클릭/연필로 줄긋는 소리.mp3",
+   0.21,
+   1.0
+  ]
+ ],
+ "cta": [
+  [
+   "11_CTA·타자/typing.MP3",
+   0.39,
+   1.0
+  ],
+  [
+   "11_CTA·타자/[캡컷] Simple notification sound _02.mp3",
+   0.72,
+   1.0
+  ],
+  [
+   "11_CTA·타자/[캡컷] Notification Sound 3 (Confirmation, Message Sent, Cute Digital) - _Picon_(1468418).mp3",
+   1.43,
+   1.0
+  ],
+  [
+   "11_CTA·타자/[캡컷] Pong (sound effects such as pop-ups and telops).mp3",
+   1.86,
+   0.77
+  ],
+  [
+   "11_CTA·타자/[캡컷] Pop-up_tap_decision sound_09(806023).mp3",
+   1.76,
+   1.0
+  ]
+ ],
+ "product": [
+  [
+   "11_CTA·타자/typing.MP3",
+   0.39,
+   1.7
+  ]
+ ],
+ "funny": [
+  [
+   "10_웃김/[캡컷] Slide whistle-2(161141).mp3",
+   0.79,
+   1.0
+  ],
+  [
+   "10_웃김/[캡컷] Pon, Hyoi (Comical)(1413498).mp3",
+   0.51,
+   1.0
+  ]
+ ],
+ "reveal": [
+  [
+   "07_제품 공개/[캡컷] Open the lip cream lid.mp3",
+   3.0,
+   0.37
+  ],
+  [
+   "07_제품 공개/[캡컷] Close the lid of the bottle 01(993245).mp3",
+   1.16,
+   0.87
+  ],
+  [
+   "07_제품 공개/[캡컷] Slide the plastic case on the table(1005316).mp3",
+   3.0,
+   1.0
+  ]
+ ],
+ "typing": [
+  [
+   "11_CTA·타자/[캡컷] Realistic sound effects for typing on keyboards.mp3",
+   3.0,
+   1.0
+  ],
+  [
+   "11_CTA·타자/[캡컷] Keyboard (word processor)(912777).mp3",
+   1.76,
+   1.0
+  ]
+ ],
+ "asmr": [
+  [
+   "08_바르기·ASMR/[캡컷] Bubbling ... (water, sound of bubbles).mp3",
+   1.57,
+   1.5
+  ],
+  [
+   "08_바르기·ASMR/[캡컷] Sound effect of liquid in the container 01(981633).mp3",
+   3.0,
+   0.7
+  ],
+  [
+   "08_바르기·ASMR/[캡컷] The sound of shaking a plastic bottle with contents(1182121).mp3",
+   1.16,
+   1.5
+  ],
+  [
+   "08_바르기·ASMR/[캡컷] Soft objects (skin, touch, etc.) Puni(1270575).mp3",
+   0.49,
+   0.3
+  ]
+ ]
+}

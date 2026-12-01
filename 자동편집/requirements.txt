@@ -1,0 +1,8 @@
+# 자동 편집 키트 (Python 3.11 권장)
+faster-whisper>=1.1      # 받아 적기(Whisper large-v3). NVIDIA 그래픽카드가 있으면 자동으로 GPU 사용
+mediapipe>=0.10.14       # 얼굴·손 좌표(확대 위치)
+opencv-python>=4.9       # 영상 프레임 읽기, 사물 사각형 찾기
+numpy
+pillow                   # 자막 그림(미리보기)
+torch                    # 단어 시각 강제 정렬(wav2vec2)
+transformers
